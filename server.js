@@ -3,10 +3,12 @@ const cors = require("cors");
 
 const app = express();
 
+// Middlewares
 app.use(cors());
 app.use(express.json());
-app.use(express.static("public"));
+app.use(express.static("public")); // serve frontend files
 
+// API Route
 app.post("/generate", (req, res) => {
   try {
     const { name, skills, projects } = req.body;
@@ -19,7 +21,7 @@ app.post("/generate", (req, res) => {
 
     const generatedPortfolio = `
 👤 ABOUT ME
-${name} is a passionate developer skilled in ${skills}. 
+${name} is a passionate developer skilled in ${skills}.
 Focused on building scalable and efficient applications.
 
 🚀 PROJECTS
@@ -29,17 +31,22 @@ ${projects}
 ${skills}
 
 🌟 PROFESSIONAL SUMMARY
-Highly motivated and creative problem solver with strong teamwork and leadership skills.
+Highly motivated and creative problem solver with strong teamwork ability.
 `;
 
     res.json({ result: generatedPortfolio });
 
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ result: "Internal Server Error 😅" });
+  } catch (error) {
+    console.error("Server Error:", error);
+    res.status(500).json({
+      result: "Internal Server Error 😅"
+    });
   }
 });
 
-app.listen(5000, () => {
-  console.log("🔥 Server running on http://localhost:5000");
+// 🔥 IMPORTANT FOR RENDER
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`🔥 Server running on port ${PORT}`);
 });
